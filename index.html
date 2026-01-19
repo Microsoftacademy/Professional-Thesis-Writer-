@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Unique Thesis Writer</title>
+    <!-- Marked.js for formatting -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <style>
+        /* --- PROFESSIONAL UI --- */
+        :root {
+            --primary: #0f172a; 
+            --accent: #2563eb;
+            --danger: #ef4444;
+            --success: #16a34a;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --border: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 40px;
+            border: 1px solid var(--border);
+        }
+
+        .header { text-align: center; margin-bottom: 30px; }
+        h1 { color: var(--primary); margin: 0; font-size: 28px; }
+        .subtitle { color: #666; font-size: 14px; margin-top: 5px; }
+
+        /* INPUTS */
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 13px; color: #555; text-transform: uppercase; }
+        
+        input, select {
+            width: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 8px;
+            font-size: 16px; box-sizing: border-box; transition: 0.3s;
+        }
+        input:focus, select:focus { border-color: var(--accent); outline: none; }
+
+        .grid-row { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px; }
+
+        /* CHAPTER BUILDER AREA */
+        .chapter-list {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px dashed var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .chapter-row {
+            display: grid;
+            grid-template-columns: 2fr 3fr 1fr 0.5fr; 
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .chapter-row { grid-template-columns: 1fr; border-bottom:1px solid #ccc; padding-bottom:10px;}
+        }
+
+        .btn-add {
+            background: #e0e7ff; color: var(--accent); border: 1px solid var(--accent);
+            padding: 10px; width: 100%; font-weight: bold; border-radius: 8px; cursor: pointer;
+        }
+        .btn-add:hover { background: #dbeafe; }
+
+        .btn-remove {
+            background: #fee2e2; color: var(--danger); border: 1px solid var(--danger);
+            border-radius: 8px; cursor: pointer; height: 100%; font-weight: bold; font-size: 14px;
+        }
+        .btn-remove:hover { background: #fecaca; }
+
+        /* MAIN BUTTONS */
+        .btn-main {
+            width: 100%; padding: 16px; background: var(--accent); color: white;
+            border: none; border-radius: 8px; font-size: 18px; font-weight: 700;
+            cursor: pointer; transition: 0.2s; margin-top: 10px;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+        .btn-main:hover { background: #1d4ed8; }
+        .btn-main:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        /* PROGRESS BAR */
+        .progress-area { margin-top: 20px; display: none; }
+        .progress-bar { width: 100%; height: 10px; background: #e2e8f0; border-radius: 5px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: var(--success); transition: width 0.3s; }
+        .status-text { text-align: center; font-size: 14px; margin-top: 5px; color: #666; font-weight: 600; }
+
+        /* OUTPUT AREA */
+        .output-box {
+            margin-top: 40px;
+            background: #fff;
+            padding: 60px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        /* THESIS TYPOGRAPHY (1.5 Spacing) */
+        .thesis-content {
+            font-family: 'Times New Roman', serif; 
+            font-size: 14pt;
+            line-height: 1.5; 
+            color: #000;
+            text-align: justify;
+        }
+
+        .thesis-content h1 { font-size: 24pt; text-align: center; text-decoration: underline; margin-bottom: 40px; page-break-before: always; }
+        .thesis-content h2 { font-size: 18pt; color: #2563eb; margin-top: 30px; border-bottom: 1px solid #eee; }
+        .thesis-content h3 { font-size: 16pt; font-weight: bold; margin-top: 20px; }
+        .thesis-content p { margin-bottom: 15px; }
+        .thesis-content ul { padding-left: 20px; }
+
+        /* ACTIONS */
+        .actions { display: flex; gap: 10px; margin-top: 20px; display: none; flex-wrap: wrap; }
+        .btn-sec { flex: 1; padding: 12px; border: 1px solid #ccc; background: #f9f9f9; cursor: pointer; border-radius: 6px; font-weight: 600; min-width: 150px; }
+        .btn-sec:hover { background: #eee; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>🎓 Ultimate Thesis Writer</h1>
+        <p class="subtitle">100% Unique Content • Custom Chapters • Easy English</p>
+    </div>
+
+    <!-- Main Settings -->
+    <div class="grid-row">
+        <div>
+            <label>Thesis Topic</label>
+            <input type="text" id="topic" placeholder="e.g. Impact of Technology on Education">
+        </div>
+        <div>
+            <label>Vocabulary Level</label>
+            <select id="complexity">
+                <option value="Easy" selected>Easy (Simple English)</option>
+                <option value="Medium">Medium (Standard)</option>
+                <option value="Hard">Hard (Academic/PhD)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Chapter Builder -->
+    <label>Build Your Thesis Structure</label>
+    <div class="chapter-list" id="chapterContainer">
+        <div class="chapter-row">
+            <input type="text" class="chap-title" value="Introduction" placeholder="Chapter Name">
+            <input type="text" class="chap-outline" placeholder="Outlines (e.g. Definition, Background)">
+            <input type="number" class="chap-words" value="500" placeholder="Words">
+            <button class="btn-remove" onclick="removeRow(this)">X</button>
+        </div>
+        <div class="chapter-row">
+            <input type="text" class="chap-title" value="Literature Review" placeholder="Chapter Name">
+            <input type="text" class="chap-outline" placeholder="Outlines (e.g. Past studies)">
+            <input type="number" class="chap-words" value="1000" placeholder="Words">
+            <button class="btn-remove" onclick="removeRow(this)">X</button>
+        </div>
+    </div>
+    
+    <button class="btn-add" onclick="addChapterRow()">+ Add New Chapter</button>
+
+    <button onclick="startGeneration()" id="genBtn" class="btn-main">
+        Start Writing Full Thesis
+    </button>
+
+    <!-- Progress -->
+    <div class="progress-area" id="progressArea">
+        <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+        <div class="status-text" id="statusText">Initializing...</div>
+    </div>
+
+    <!-- Output Paper -->
+    <div class="output-box" id="resultArea">
+        <div id="paperContent" class="thesis-content"></div>
+    </div>
+
+    <div class="actions" id="actionBtns">
+        <button class="btn-sec" onclick="copyText()">📋 Copy All</button>
+        <!-- PDF BUTTON REMOVED AS REQUESTED -->
+        <button class="btn-sec" onclick="downloadDoc()">💾 Download MS Word (.doc)</button>
+    </div>
+
+</div>
+
+<script>
+    const MODEL = 'mistral'; 
+
+    // --- UI FUNCTIONS ---
+    function addChapterRow() {
+        const container = document.getElementById('chapterContainer');
+        const div = document.createElement('div');
+        div.className = 'chapter-row';
+        div.innerHTML = `
+            <input type="text" class="chap-title" placeholder="Chapter Name">
+            <input type="text" class="chap-outline" placeholder="Outlines (Optional)">
+            <input type="number" class="chap-words" value="500" placeholder="Words">
+            <button class="btn-remove" onclick="removeRow(this)">X</button>
+        `;
+        container.appendChild(div);
+    }
+
+    function removeRow(btn) {
+        btn.parentElement.remove();
+    }
+
+    // --- MAIN GENERATION LOGIC ---
+    async function startGeneration() {
+        const topic = document.getElementById('topic').value.trim();
+        const complexity = document.getElementById('complexity').value;
+        const titles = document.querySelectorAll('.chap-title');
+        const outlines = document.querySelectorAll('.chap-outline'); 
+        const wordCounts = document.querySelectorAll('.chap-words');
+        
+        if (!topic) { alert("Please enter a Thesis Topic."); return; }
+        if (titles.length === 0) { alert("Please add at least one chapter."); return; }
+
+        const btn = document.getElementById('genBtn');
+        const progressArea = document.getElementById('progressArea');
+        const progFill = document.getElementById('progFill');
+        const statusText = document.getElementById('statusText');
+        const resultArea = document.getElementById('resultArea');
+        const paper = document.getElementById('paperContent');
+        const actionBtns = document.getElementById('actionBtns');
+
+        btn.disabled = true;
+        progressArea.style.display = 'block';
+        resultArea.style.display = 'none';
+        actionBtns.style.display = 'none';
+        paper.innerHTML = ""; 
+
+        let fullHtml = `<h1 style="margin-top:200px;">${topic}</h1><div style="page-break-after:always;"></div>`;
+
+        let toneInstruction = "";
+        if (complexity === "Easy") {
+            toneInstruction = "Use VERY SIMPLE vocabulary, short sentences, and easy grammar. Explain like I am a beginner.";
+        } else if (complexity === "Medium") {
+            toneInstruction = "Use standard professional vocabulary. Balanced tone.";
+        } else {
+            toneInstruction = "Use high-level academic vocabulary suitable for PhD level.";
+        }
+
+        // --- UNIQUE PERSPECTIVE ENGINE ---
+        // This list forces AI to take a different path every time
+        const perspectiveList = [
+            "Approach this topic from a historical evolution perspective.",
+            "Focus heavily on modern technological impacts.",
+            "Analyze the socio-economic consequences critically.",
+            "Adopt a problem-solving and future-oriented viewpoint.",
+            "Compare global standards vs local challenges regarding this topic.",
+            "Focus on psychological and human-behavioral aspects.",
+            "Take a skeptical and analytical approach, questioning common beliefs."
+        ];
+        // Select one random perspective for the ENTIRE thesis to keep flow consistent but unique
+        const uniquePerspective = perspectiveList[Math.floor(Math.random() * perspectiveList.length)];
+
+        // Loop through chapters
+        for (let i = 0; i < titles.length; i++) {
+            const chapTitle = titles[i].value;
+            const chapOutline = outlines[i].value;
+            const chapWords = wordCounts[i].value;
+
+            if(!chapTitle) continue;
+
+            const percent = ((i) / titles.length) * 100;
+            progFill.style.width = percent + "%";
+            statusText.innerText = `Writing Chapter ${i+1}: "${chapTitle}"...`;
+
+            // Call API with Unique Perspective
+            const chapterContent = await fetchChapter(topic, chapTitle, chapOutline, chapWords, toneInstruction, uniquePerspective);
+            
+            fullHtml += `<div class="chapter-section">
+                <h1>${chapTitle}</h1>
+                ${marked.parse(chapterContent)}
+                <div style="page-break-after:always;"></div>
+            </div>`;
+        }
+
+        progFill.style.width = "100%";
+        statusText.innerText = "Completed! Formatting Document...";
+        
+        setTimeout(() => {
+            paper.innerHTML = fullHtml;
+            resultArea.style.display = 'block';
+            actionBtns.style.display = 'flex';
+            progressArea.style.display = 'none';
+            btn.disabled = false;
+        }, 1000);
+    }
+
+    // --- API CALL ---
+    async function fetchChapter(topic, chapterTitle, chapterOutline, wordCount, toneInstruction, perspective) {
+        
+        let outlinePrompt = "";
+        if(chapterOutline) {
+            outlinePrompt = `Include these specific points: ${chapterOutline}.`;
+        }
+
+        // Random ID + The Unique Perspective ensures TOTAL difference
+        const uniqueId = Math.floor(Math.random() * 999999999);
+
+        const prompt = `Write a detailed academic chapter for a thesis.
+        Topic: "${topic}"
+        Current Chapter: "${chapterTitle}"
+        Length: Approx ${wordCount} words.
+        Style: ${toneInstruction}
+        
+        CRITICAL INSTRUCTION FOR UNIQUENESS: ${perspective}
+        (Request ID: ${uniqueId})
+        
+        Format Instructions:
+        1. Write ONLY the content.
+        2. ${outlinePrompt}
+        3. Use paragraphs and proper headings (##).
+        4. Do NOT repeat the Chapter Title at the start.
+        
+        Content:`;
+
+        const url = `https://text.pollinations.ai/${encodeURIComponent(prompt)}?model=${MODEL}&seed=${uniqueId}`;
+
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 60000); 
+
+            const response = await fetch(url, { signal: controller.signal });
+            clearTimeout(timeoutId);
+
+            if (!response.ok) return "<p>Error generating. Try again.</p>";
+            
+            let text = await response.text();
+            // Clean AI thinking logs
+            text = text.replace(/<think>[\s\S]*?<\/think>/gi, "");
+            // Clean Quotes
+            if (text.startsWith('"')) text = text.slice(1, -1);
+            if (text.endsWith('"')) text = text.slice(0, -1);
+            
+            return text;
+
+        } catch (error) {
+            return `<p>Connection timed out for this chapter. Retrying usually fixes this.</p>`;
+        }
+    }
+
+    // --- DOWNLOAD & COPY ---
+    function downloadDoc() {
+        const content = document.getElementById('paperContent').innerHTML;
+        const topic = document.getElementById('topic').value;
+        
+        const preHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${topic}</title>
+        <style>
+            body { font-family: 'Times New Roman', serif; font-size: 14pt; line-height: 1.5; text-align: justify; }
+            h1 { font-size: 24pt; text-align: center; font-weight: bold; margin-top: 50px; text-transform: uppercase; page-break-before: always; }
+            h2 { font-size: 18pt; color: #2563eb; margin-top: 30px; }
+            h3 { font-size: 16pt; font-weight: bold; margin-top: 20px; }
+            p { margin-bottom: 15px; }
+        </style>
+        </head><body>`;
+        
+        const postHtml = "</body></html>";
+        
+        const blob = new Blob(['\ufeff', preHtml + content + postHtml], { type: 'application/msword' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `${topic}_Thesis.doc`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    }
+
+    function copyText() {
+        const text = document.getElementById('paperContent').innerText;
+        navigator.clipboard.writeText(text);
+        alert("Full Thesis Copied!");
+    }
+</script>
+
+</body>
+</html>
